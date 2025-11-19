@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
-import { Logo } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import type { NavItem } from "@/lib/types";
@@ -40,22 +39,22 @@ export function SiteHeader() {
           <span className="font-bold text-lg font-headline">Elegance Stay</span>
         </Link>
 
-        <nav className="hidden gap-6 md:flex">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "flex items-center text-sm font-medium transition-colors hover:text-primary",
-                pathname === item.href ? "text-primary" : "text-foreground/70"
-              )}
-            >
-              {item.title}
-            </Link>
-          ))}
-        </nav>
-
         <div className="flex flex-1 items-center justify-end space-x-4">
+            <nav className="hidden gap-6 md:flex">
+                {navItems.map((item) => (
+                    <Link
+                    key={item.href}
+                    href={item.href}
+                    className={cn(
+                        "flex items-center text-sm font-medium transition-colors hover:text-primary",
+                        pathname === item.href ? "text-primary" : "text-foreground/70"
+                    )}
+                    >
+                    {item.title}
+                    </Link>
+                ))}
+            </nav>
+
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon">
