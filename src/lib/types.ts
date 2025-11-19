@@ -13,3 +13,10 @@ export type MenuItem = {
   image: string;
   imageHint: string;
 };
+
+export type Testimonial = {
+  name: string;
+  comment: string;
+  rating: number;
+  avatar: string;
+};

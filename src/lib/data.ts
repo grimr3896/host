@@ -1,4 +1,4 @@
-import type { MenuItem } from '@/lib/types';
+import type { MenuItem, Testimonial } from '@/lib/types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const genericBreakfastImage = PlaceHolderImages.find(img => img.id === "generic-breakfast")?.imageUrl || '';
@@ -153,4 +153,48 @@ export const menuItems: MenuItem[] = [
     image: genericDrinkImage,
     imageHint: genericDrinkHint,
   })),
+];
+
+
+export const testimonials: Testimonial[] = [
+  {
+    name: 'Alice Johnson',
+    comment: 'An absolutely unforgettable experience. The attention to detail and level of service was second to none. Elegance Stay truly lives up to its name. I felt like royalty from the moment I arrived.',
+    rating: 5,
+    avatar: 'https://i.pravatar.cc/150?img=1',
+  },
+  {
+    name: 'David Smith',
+    comment: 'The perfect blend of luxury and comfort. The rooms were immaculate, the views were breathtaking, and the staff went above and beyond to make our stay special. We will definitely be returning.',
+    rating: 5,
+    avatar: 'https://i.pravatar.cc/150?img=2',
+  },
+  {
+    name: 'Maria Garcia',
+    comment: 'I travel a lot for work, and this is by far one of the best hotels I have ever stayed at. The amenities are top-notch, and the atmosphere is so serene. It was the perfect escape after a long day of meetings.',
+    rating: 5,
+    avatar: 'https://i.pravatar.cc/150?img=3',
+  },
+];
+
+
+export const diningReviews: Testimonial[] = [
+  {
+    name: 'Chris Thompson',
+    comment: 'The Filet Mignon was cooked to perfection. Truly a culinary masterpiece! The ambiance of the restaurant was also incredible. A perfect spot for a special occasion.',
+    rating: 5,
+    avatar: 'https://i.pravatar.cc/150?img=4',
+  },
+  {
+    name: 'Sophia Chen',
+    comment: 'I had the Lobster Risotto and it was divine. Every bite was full of flavor. The service was impeccable, and our server had fantastic wine pairing recommendations.',
+    rating: 5,
+    avatar: 'https://i.pravatar.cc/150?img=5',
+  },
+  {
+    name: 'Ben Carter',
+    comment: "The Golden Hour cocktail is a must-try! It's the perfect way to start an evening. The dessert menu was also incredible, especially the Royal Cheesecake. A delightful experience.",
+    rating: 5,
+    avatar: 'https://i.pravatar.cc/150?img=6',
+  },
 ];

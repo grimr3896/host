@@ -2,9 +2,27 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Hero } from '@/components/hero';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight } from 'lucide-react';
-import { menuItems } from '@/lib/data';
+import { ArrowRight, Star } from 'lucide-react';
+import { menuItems, testimonials } from '@/lib/data';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
+function renderStars(rating: number) {
+  return (
+    <div className="flex items-center">
+      {[...Array(5)].map((_, i) => (
+        <Star
+          key={i}
+          className={`h-5 w-5 ${
+            i < rating ? "text-primary fill-primary" : "text-muted"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
+
 
 export default function Home() {
   const featuredDining = menuItems.filter(item => ["Dinner", "Drinks"].includes(item.category)).slice(0, 3);
@@ -76,7 +94,33 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+      
+      <section id="testimonials" className="container mx-auto">
+        <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12 text-primary">What Our Guests Say</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {testimonials.map((testimonial, index) => (
+            <Card key={index} className="flex flex-col justify-between animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <Avatar>
+                      <AvatarImage src={testimonial.avatar} alt={testimonial.name} />
+                      <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <CardTitle className="text-lg font-bold font-body">{testimonial.name}</CardTitle>
+                    </div>
+                  </div>
+                  {renderStars(testimonial.rating)}
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground italic">&quot;{testimonial.comment}&quot;</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

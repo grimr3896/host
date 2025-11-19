@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { menuItems } from "@/lib/data";
-import type { MenuItem } from "@/lib/types";
+import { menuItems, diningReviews } from "@/lib/data";
+import type { MenuItem, Testimonial } from "@/lib/types";
+import { Star } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 function MenuCategory({ items }: { items: MenuItem[] }) {
   return (
@@ -24,6 +26,21 @@ function MenuCategory({ items }: { items: MenuItem[] }) {
             <p className="font-semibold text-primary">${item.price.toFixed(2)}</p>
           </div>
         </Card>
+      ))}
+    </div>
+  );
+}
+
+function renderStars(rating: number) {
+  return (
+    <div className="flex items-center">
+      {[...Array(5)].map((_, i) => (
+        <Star
+          key={i}
+          className={`h-5 w-5 ${
+            i < rating ? "text-primary fill-primary" : "text-muted"
+          }`}
+        />
       ))}
     </div>
   );
@@ -61,6 +78,34 @@ export default function DiningPage() {
             </TabsContent>
           ))}
         </Tabs>
+      </section>
+      <section id="reviews" className="bg-card">
+        <div className="container mx-auto">
+          <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12 text-primary">From Our Diners</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {diningReviews.map((review, index) => (
+              <Card key={index} className="flex flex-col justify-between animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <Avatar>
+                        <AvatarImage src={review.avatar} alt={review.name} />
+                        <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <div>
+                        <CardTitle className="text-lg font-bold font-body">{review.name}</CardTitle>
+                      </div>
+                    </div>
+                    {renderStars(review.rating)}
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground italic">&quot;{review.comment}&quot;</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
       </section>
     </>
   );
