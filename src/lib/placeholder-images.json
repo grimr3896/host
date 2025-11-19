@@ -39,7 +39,7 @@
     {
       "id": "family-room",
       "description": "A comfortable family room with multiple beds.",
-      "imageUrl": "https://images.unsplash.com/photo-1667450799167-09e7dd903e59?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmYW1pbHklMjByb29tfGVufDB8fHx8MTc2MzU3NTUyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1667450799167-09e5dd903e59?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmYW1pbHklMjByb29tfGVufDB8fHx8MTc2MzU3NTUyMnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "family room"
     },
     {
@@ -69,19 +69,19 @@
     {
       "id": "continental-breakfast",
       "description": "A platter of continental breakfast items.",
-      "imageUrl": "https://images.unsplash.com/photo-1587094666821-7a1ecab87e70?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxicmVha2Zhc3QlMjBwbGF0dGVyfGVufDB8fHx8MTc2MzUzMDc0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1690267780363-342025f3cd71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxicmVha2Zhc3QlMjBwbGF0dGVyfGVufDB8fHx8MTc2MzUzMDc0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "breakfast platter"
     },
     {
       "id": "pancakes",
       "description": "A stack of fluffy pancakes with syrup and berries.",
-      "imageUrl": "https://images.unsplash.com/photo-1627876679938-ff1a01c67b4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYW5jYWtlcyUyMGJyZWFrZmFzdHxlbnwwfHx8fDE3NjM1NTYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1627876680112-4071fd0e50f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwYW5jYWtlcyUyMGJyZWFrZmFzdHxlbnwwfHx8fDE3NjM1NTYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pancakes breakfast"
     },
     {
       "id": "grilled-salmon",
       "description": "A fillet of grilled salmon with asparagus.",
-      "imageUrl": "https://images.unsplash.com/photo-1676300184021-96fa00e1a987?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxncmlsbGVkJTIwc2FsbW9ufGVufDB8fHx8MTc2MzQ5MjYwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1707576517985-a2e912cca325?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxncmlsbGVkJTIwc2FsbW9ufGVufDB8fHx8MTc2MzQ5MjYwMnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "grilled salmon"
     },
     {
@@ -93,37 +93,37 @@
     {
       "id": "steak",
       "description": "A perfectly cooked steak with a side of vegetables.",
-      "imageUrl": "https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3RlYWslMjBkaW5uZXJ8ZW58MHx8fHwxNzYzNTcwNjQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1609658938891-32dd655106af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzdGVhayUyMGRpbm5lcnxlbnwwfHx8fDE3NjM1NzA2NDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "steak dinner"
     },
     {
       "id": "pasta",
       "description": "A bowl of gourmet pasta with tomato sauce.",
-      "imageUrl": "https://images.unsplash.com/photo-1608897013039-887f21d8c804?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwYXN0YSUyMGRpc2h8ZW58MHx8fHwxNzYzNDU5MDMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXN0YSUyMGRpc2h8ZW58MHx8fHwxNzYzNDU5MDMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pasta dish"
     },
     {
       "id": "wine",
       "description": "A glass of red wine.",
-      "imageUrl": "https://images.unsplash.com/photo-1606767351797-1664b860ae5a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmVkJTIwd2luZXxlbnwwfHx8fDE3NjM1NDQ3NzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyZWQlMjB3aW5lfGVufDB8fHx8MTc2MzU0NDc3NXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "red wine"
     },
     {
       "id": "cocktail",
       "description": "A colorful cocktail drink.",
-      "imageUrl": "https://images.unsplash.com/photo-1681579289862-42080bf4509a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb2NrdGFpbCUyMGRyaW5rfGVufDB8fHx8MTc2MzQ3ODQ2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1571995666993-efb4b686cc85?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb2NrdGFpbCUyMGRyaW5rfGVufDB8fHx8MTc2MzQ3ODQ2OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cocktail drink"
     },
     {
       "id": "cheesecake",
       "description": "A slice of New York cheesecake.",
-      "imageUrl": "https://images.unsplash.com/photo-1638890745037-3f06f2bb47d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaGVlc2VjYWtlJTIwc2xpY2V8ZW58MHx8fHwxNzYzNTQ5NjExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1707269561495-04dbddcb0705?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hlZXNlY2FrZSUyMHNsaWNlfGVufDB8fHx8MTc2MzU0OTYxMXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cheesecake slice"
     },
     {
       "id": "chocolate-lava-cake",
       "description": "A warm chocolate lava cake with a molten center.",
-      "imageUrl": "https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hvY29sYXRlJTIwY2FrZXxlbnwwfHx8fDE3NjM0NTIwMzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaG9jb2xhdGUlMjBjYWtlfGVufDB8fHx8MTc2MzQ1MjAzNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "chocolate cake"
     },
     {
@@ -131,6 +131,36 @@
       "description": "A map showing the location of the hotel.",
       "imageUrl": "https://images.unsplash.com/photo-1717700299581-c2fc3fad4ee8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2MzUyMzIzMHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "city map"
+    },
+    {
+      "id": "generic-breakfast",
+      "description": "A generic breakfast dish.",
+      "imageUrl": "https://images.unsplash.com/photo-1484723091739-30a097e8f929?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxicmVha2Zhc3QlMjBmb29kfGVufDB8fHx8MTc2MzU1MTA5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "breakfast food"
+    },
+    {
+      "id": "generic-lunch",
+      "description": "A generic lunch dish.",
+      "imageUrl": "https://images.unsplash.com/photo-1616645258469-ec681c17f3ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsdW5jaCUyMGZvb2R8ZW58MHx8fHwxNzYzNTc2MTA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lunch food"
+    },
+    {
+      "id": "generic-dinner",
+      "description": "A generic dinner dish.",
+      "imageUrl": "https://images.unsplash.com/photo-1688437172390-8788c0ec155a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkaW5uZXIlMjBmb29kfGVufDB8fHx8MTc2MzUzNDczNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dinner food"
+    },
+    {
+      "id": "generic-dessert",
+      "description": "A generic dessert.",
+      "imageUrl": "https://images.unsplash.com/photo-1641424795072-a108a63c4b1c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkZXNzZXJ0JTIwZm9vZHxlbnwwfHx8fDE3NjM1NzYxMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dessert food"
+    },
+    {
+      "id": "generic-drink",
+      "description": "A generic drink.",
+      "imageUrl": "https://images.unsplash.com/photo-1757955747919-080cc3f96a87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkcmluayUyMGJldmVyYWdlfGVufDB8fHx8MTc2MzU3NjEwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "drink beverage"
     }
   ]
 }
