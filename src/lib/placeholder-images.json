@@ -1,3 +1,136 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-room",
+      "description": "Luxurious hotel room with a king-size bed and city view.",
+      "imageUrl": "https://images.unsplash.com/photo-1590490360182-c33d57733427?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxob3RlbCUyMHJvb218ZW58MHx8fHwxNzYzNTIzNDQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hotel room"
+    },
+    {
+      "id": "hero-lounge",
+      "description": "Elegant hotel lounge with comfortable seating and modern decor.",
+      "imageUrl": "https://images.unsplash.com/photo-1621293954908-907159247fc8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3RlbCUyMGxvdW5nZXxlbnwwfHx8fDE3NjM1MDU5NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hotel lounge"
+    },
+    {
+      "id": "hero-dining",
+      "description": "Fine dining restaurant setting within the hotel.",
+      "imageUrl": "https://images.unsplash.com/photo-1667388969250-1c7220bf3f37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXN0YXVyYW50JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzYzNTA3MjU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant interior"
+    },
+    {
+      "id": "deluxe-room",
+      "description": "Spacious deluxe room with a scenic balcony view.",
+      "imageUrl": "https://images.unsplash.com/photo-1592229505801-77b31918d822?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsdXh1cnklMjByb29tfGVufDB8fHx8MTc2MzU3NTUyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "luxury room"
+    },
+    {
+      "id": "executive-suite",
+      "description": "Executive suite with a separate living area and premium amenities.",
+      "imageUrl": "https://images.unsplash.com/photo-1645131506334-bb66f3f02bcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxob3RlbCUyMHN1aXRlfGVufDB8fHx8MTc2MzU3NTUyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hotel suite"
+    },
+    {
+      "id": "presidential-suite",
+      "description": "The opulent presidential suite with panoramic city views.",
+      "imageUrl": "https://images.unsplash.com/photo-1702411200201-3061d0eea802?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZW50aG91c2UlMjBzdWl0ZXxlbnwwfHx8fDE3NjM0NTIzMDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "penthouse suite"
+    },
+    {
+      "id": "family-room",
+      "description": "A comfortable family room with multiple beds.",
+      "imageUrl": "https://images.unsplash.com/photo-1667450799167-09e7dd903e59?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmYW1pbHklMjByb29tfGVufDB8fHx8MTc2MzU3NTUyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "family room"
+    },
+    {
+      "id": "honeymoon-suite",
+      "description": "A romantic honeymoon suite with special decorations.",
+      "imageUrl": "https://images.unsplash.com/photo-1758298030677-93e545d69a64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyb21hbnRpYyUyMHN1aXRlfGVufDB8fHx8MTc2MzU0NzQxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "romantic suite"
+    },
+    {
+      "id": "studio-apartment",
+      "description": "A modern studio apartment with a kitchenette.",
+      "imageUrl": "https://images.unsplash.com/photo-1585128792103-0b591f96512e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdHVkaW8lMjBhcGFydG1lbnR8ZW58MHx8fHwxNzYzNDQ5NjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "studio apartment"
+    },
+    {
+      "id": "lounge",
+      "description": "A wide shot of the hotel's main lounge area.",
+      "imageUrl": "https://images.unsplash.com/photo-1660557989695-14fac79c086d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxob3RlbCUyMGxvYmJ5fGVufDB8fHx8MTc2MzU1Mjk2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hotel lobby"
+    },
+    {
+      "id": "dining-main",
+      "description": "A beautiful shot of the main dining hall.",
+      "imageUrl": "https://images.unsplash.com/photo-1694021408920-922ff450c525?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmaW5lJTIwZGluaW5nfGVufDB8fHx8MTc2MzUxMDM0NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fine dining"
+    },
+    {
+      "id": "continental-breakfast",
+      "description": "A platter of continental breakfast items.",
+      "imageUrl": "https://images.unsplash.com/photo-1587094666821-7a1ecab87e70?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxicmVha2Zhc3QlMjBwbGF0dGVyfGVufDB8fHx8MTc2MzUzMDc0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "breakfast platter"
+    },
+    {
+      "id": "pancakes",
+      "description": "A stack of fluffy pancakes with syrup and berries.",
+      "imageUrl": "https://images.unsplash.com/photo-1627876679938-ff1a01c67b4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYW5jYWtlcyUyMGJyZWFrZmFzdHxlbnwwfHx8fDE3NjM1NTYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pancakes breakfast"
+    },
+    {
+      "id": "grilled-salmon",
+      "description": "A fillet of grilled salmon with asparagus.",
+      "imageUrl": "https://images.unsplash.com/photo-1676300184021-96fa00e1a987?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxncmlsbGVkJTIwc2FsbW9ufGVufDB8fHx8MTc2MzQ5MjYwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "grilled salmon"
+    },
+    {
+      "id": "club-sandwich",
+      "description": "A classic club sandwich with fries.",
+      "imageUrl": "https://images.unsplash.com/photo-1676300184084-de35d56a9a70?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjbHViJTIwc2FuZHdpY2h8ZW58MHx8fHwxNzYzNTU5NTIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "club sandwich"
+    },
+    {
+      "id": "steak",
+      "description": "A perfectly cooked steak with a side of vegetables.",
+      "imageUrl": "https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3RlYWslMjBkaW5uZXJ8ZW58MHx8fHwxNzYzNTcwNjQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "steak dinner"
+    },
+    {
+      "id": "pasta",
+      "description": "A bowl of gourmet pasta with tomato sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1608897013039-887f21d8c804?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwYXN0YSUyMGRpc2h8ZW58MHx8fHwxNzYzNDU5MDMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pasta dish"
+    },
+    {
+      "id": "wine",
+      "description": "A glass of red wine.",
+      "imageUrl": "https://images.unsplash.com/photo-1606767351797-1664b860ae5a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmVkJTIwd2luZXxlbnwwfHx8fDE3NjM1NDQ3NzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red wine"
+    },
+    {
+      "id": "cocktail",
+      "description": "A colorful cocktail drink.",
+      "imageUrl": "https://images.unsplash.com/photo-1681579289862-42080bf4509a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb2NrdGFpbCUyMGRyaW5rfGVufDB8fHx8MTc2MzQ3ODQ2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cocktail drink"
+    },
+    {
+      "id": "cheesecake",
+      "description": "A slice of New York cheesecake.",
+      "imageUrl": "https://images.unsplash.com/photo-1638890745037-3f06f2bb47d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaGVlc2VjYWtlJTIwc2xpY2V8ZW58MHx8fHwxNzYzNTQ5NjExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cheesecake slice"
+    },
+    {
+      "id": "chocolate-lava-cake",
+      "description": "A warm chocolate lava cake with a molten center.",
+      "imageUrl": "https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hvY29sYXRlJTIwY2FrZXxlbnwwfHx8fDE3NjM0NTIwMzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chocolate cake"
+    },
+    {
+      "id": "contact-map",
+      "description": "A map showing the location of the hotel.",
+      "imageUrl": "https://images.unsplash.com/photo-1717700299581-c2fc3fad4ee8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2MzUyMzIzMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city map"
+    }
+  ]
 }
