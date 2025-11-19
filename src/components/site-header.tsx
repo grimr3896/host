@@ -34,29 +34,29 @@ export function SiteHeader() {
       isScrolled ? "bg-background/95 backdrop-blur-sm border-b" : "bg-transparent"
     )}>
       <div className="container flex h-20 items-center">
-        <Link href="/" className="mr-6 flex items-center space-x-2">
+        <Link href="/" className="mr-auto flex items-center space-x-2">
           <Crown className="h-8 w-8 text-primary" />
           <span className="font-bold text-lg font-headline">Elegance Stay</span>
         </Link>
 
-        <div className="flex flex-1 items-center justify-end space-x-4">
-            <nav className="hidden gap-6 md:flex">
-                {navItems.map((item) => (
-                    <Link
-                    key={item.href}
-                    href={item.href}
-                    className={cn(
-                        "flex items-center text-sm font-medium transition-colors hover:text-primary",
-                        pathname === item.href ? "text-primary" : "text-foreground/70"
-                    )}
-                    >
-                    {item.title}
-                    </Link>
-                ))}
-            </nav>
+        <nav className="hidden gap-6 md:flex items-center">
+            {navItems.map((item) => (
+                <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                    "flex items-center text-sm font-medium transition-colors hover:text-primary",
+                    pathname === item.href ? "text-primary" : "text-foreground/70"
+                )}
+                >
+                {item.title}
+                </Link>
+            ))}
+        </nav>
 
+        <div className="md:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-            <SheetTrigger asChild className="md:hidden">
+            <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
                 <Menu />
                 <span className="sr-only">Toggle Menu</span>
