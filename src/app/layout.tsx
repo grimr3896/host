@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/toaster';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
+import { FirebaseClientProvider } from '@/firebase';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -23,10 +24,12 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col">
-        <SiteHeader />
-        <main className="flex-grow">{children}</main>
-        <SiteFooter />
-        <Toaster />
+        <FirebaseClientProvider>
+          <SiteHeader />
+          <main className="flex-grow">{children}</main>
+          <SiteFooter />
+          <Toaster />
+        </FirebaseClientProvider>
       </body>
     </html>
   );

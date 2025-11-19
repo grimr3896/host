@@ -20,3 +20,22 @@ export type Testimonial = {
   rating: number;
   avatar: string;
 };
+
+// Firestore document for a food review
+export type FoodReview = {
+  id?: string; // Optional because it's added after Firestore creation
+  menuItemId: string;
+  reviewerName: string;
+  rating: number;
+  reviewText: string;
+  photoUrl?: string;
+  createdAt: any; // Firestore ServerTimestamp
+};
+
+// Firestore document for an experience comment
+export type ExperienceComment = {
+  id?: string; // Optional because it's added after Firestore creation
+  commenterName: string;
+  commentText: string;
+  createdAt: any; // Firestore ServerTimestamp
+};

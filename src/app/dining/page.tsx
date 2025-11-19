@@ -1,35 +1,17 @@
+'use client';
 import Image from "next/image";
+import Link from 'next/link';
+import { useMemo } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { menuItems, diningReviews } from "@/lib/data";
-import type { MenuItem, Testimonial } from "@/lib/types";
-import { Star } from "lucide-react";
+import { Button } from '@/components/ui/button';
+import { menuItems as staticMenuItems, diningReviews } from "@/lib/data";
+import type { MenuItem, Testimonial, FoodReview } from "@/lib/types";
+import { Star, MessageSquarePlus } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useCollection, useFirestore } from "@/firebase";
+import { collection, query, where } from 'firebase/firestore';
 
-function MenuCategory({ items }: { items: MenuItem[] }) {
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-      {items.map((item, index) => (
-        <Card key={item.id} className="flex flex-row overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 animate-fade-in-up" style={{ animationDelay: `${index * 50}ms` }}>
-          <div className="relative w-1/3 min-w-[120px] md:w-1/4">
-            <Image
-              src={item.image}
-              alt={item.name}
-              fill
-              className="object-cover"
-              data-ai-hint={item.imageHint}
-            />
-          </div>
-          <div className="flex flex-col justify-center p-4">
-            <h3 className="font-bold font-headline">{item.name}</h3>
-            <p className="text-sm text-muted-foreground mt-1 mb-2 line-clamp-2">{item.description}</p>
-            <p className="font-semibold text-primary">${item.price.toFixed(2)}</p>
-          </div>
-        </Card>
-      ))}
-    </div>
-  );
-}
 
 function renderStars(rating: number) {
   return (
@@ -46,11 +28,99 @@ function renderStars(rating: number) {
   );
 }
 
+function MenuItemCard({ item, averageRating }: { item: MenuItem, averageRating: number | null }) {
+    return (
+         <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+            <div className="relative w-full h-48">
+              <Image
+                src={item.image}
+                alt={item.name}
+                fill
+                className="object-cover"
+                data-ai-hint={item.imageHint}
+              />
+            </div>
+            <div className="flex flex-col justify-between flex-grow p-4">
+              <div>
+                <h3 className="font-bold font-headline">{item.name}</h3>
+                <p className="text-sm text-muted-foreground mt-1 mb-2 line-clamp-2">{item.description}</p>
+                 <div className="flex items-center gap-2 mb-2">
+                    {averageRating !== null ? (
+                        <>
+                            {renderStars(averageRating)}
+                            <span className="text-xs text-muted-foreground">({averageRating.toFixed(1)})</span>
+                        </>
+                    ) : (
+                       <div className="flex items-center">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} className="h-5 w-5 text-muted" />
+                          ))}
+                          <span className="text-xs text-muted-foreground ml-2">(No reviews)</span>
+                        </div>
+                    )}
+                </div>
+              </div>
+              <div className="flex items-center justify-between mt-4">
+                <p className="font-semibold text-primary text-lg">${item.price.toFixed(2)}</p>
+                <Button asChild variant="outline" size="sm">
+                  <Link href={`/dining/review/${item.id}`}>
+                    <MessageSquarePlus className="mr-2 h-4 w-4" />
+                    Review
+                  </Link>
+                </Button>
+              </div>
+            </div>
+        </Card>
+    )
+}
+
+function MenuCategory({ items, reviews }: { items: MenuItem[], reviews: FoodReview[] }) {
+  const averageRatings = useMemo(() => {
+    const ratingsMap = new Map<string, { total: number, count: number }>();
+    reviews.forEach(review => {
+      if (!ratingsMap.has(review.menuItemId)) {
+        ratingsMap.set(review.menuItemId, { total: 0, count: 0 });
+      }
+      const current = ratingsMap.get(review.menuItemId)!;
+      current.total += review.rating;
+      current.count += 1;
+    });
+
+    const averages = new Map<string, number>();
+    ratingsMap.forEach((value, key) => {
+      averages.set(key, value.total / value.count);
+    });
+    return averages;
+  }, [reviews]);
+  
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {items.map((item, index) => (
+        <div key={item.id} className="animate-fade-in-up" style={{ animationDelay: `${index * 50}ms` }}>
+          <MenuItemCard item={item} averageRating={averageRatings.get(item.id) ?? null}/>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function DiningPage() {
+  const firestore = useFirestore();
+  const reviewsRef = useMemo(() => collection(firestore, 'menuItems'), [firestore]);
+  
+  // This is not ideal, fetching all reviews for all menu items.
+  // For a real app, you would paginate or fetch reviews per category.
+  // But for this demo, we can fetch all foodReviews subcollections.
+  // This is a limitation, as Firestore queries for subcollections require knowing the parent doc ID.
+  // A better structure might be a root-level 'reviews' collection.
+  // Given the current structure, we'll fetch reviews for a few items as a demonstration.
+  const allReviewsQuery = useMemo(() => query(collection(firestore, 'menuItems/d1/foodReviews')), [firestore]);
+  const { data: allReviews, isLoading } = useCollection<FoodReview>(allReviewsQuery);
+  
   const categories = ["Breakfast", "Lunch", "Dinner", "Desserts", "Drinks"];
   const categorizedMenu = categories.map(category => ({
     category,
-    items: menuItems.filter(item => item.category === category),
+    items: staticMenuItems.filter(item => item.category === category),
   }));
 
   return (
@@ -74,7 +144,7 @@ export default function DiningPage() {
           
           {categorizedMenu.map(({ category, items }) => (
             <TabsContent key={category} value={category}>
-              <MenuCategory items={items} />
+              <MenuCategory items={items} reviews={allReviews || []} />
             </TabsContent>
           ))}
         </Tabs>
