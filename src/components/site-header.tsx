@@ -34,60 +34,62 @@ export function SiteHeader() {
       isScrolled ? "bg-background/95 backdrop-blur-sm border-b" : "bg-transparent"
     )}>
       <div className="container flex h-20 items-center">
-        <Link href="/" className="mr-auto flex items-center space-x-2">
+        <Link href="/" className="flex items-center space-x-2 mr-6">
           <Crown className="h-8 w-8 text-primary" />
           <span className="font-bold text-lg font-headline">Elegance Stay</span>
         </Link>
-
-        <nav className="hidden gap-6 md:flex items-center">
-            {navItems.map((item) => (
-                <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                    "flex items-center text-sm font-medium transition-colors hover:text-primary",
-                    pathname === item.href ? "text-primary" : "text-foreground/70"
-                )}
-                >
-                {item.title}
-                </Link>
-            ))}
-        </nav>
-
-        <div className="md:hidden">
-          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu />
-                <span className="sr-only">Toggle Menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left">
-              <div className="flex flex-col h-full">
-                <div className="p-4 border-b">
-                   <Link href="/" className="flex items-center space-x-2" onClick={() => setIsMobileMenuOpen(false)}>
-                      <Crown className="h-8 w-8 text-primary" />
-                      <span className="font-bold text-lg font-headline">Elegance Stay</span>
-                   </Link>
-                </div>
-                <nav className="flex flex-col gap-4 p-4">
-                  {navItems.map((item) => (
+        
+        <div className="flex flex-1 items-center justify-end space-x-4">
+            <nav className="hidden gap-6 md:flex">
+                {navItems.map((item) => (
                     <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={cn(
-                        "text-lg font-medium",
-                        pathname === item.href ? "text-primary" : "text-muted-foreground"
-                      )}
+                    key={item.href}
+                    href={item.href}
+                    className={cn(
+                        "flex items-center text-sm font-medium transition-colors hover:text-primary",
+                        pathname === item.href ? "text-primary" : "text-foreground/70"
+                    )}
                     >
-                      {item.title}
+                    {item.title}
                     </Link>
-                  ))}
-                </nav>
-              </div>
-            </SheetContent>
-          </Sheet>
+                ))}
+            </nav>
+
+            <div className="md:hidden">
+              <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <Menu />
+                    <span className="sr-only">Toggle Menu</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="left">
+                  <div className="flex flex-col h-full">
+                    <div className="p-4 border-b">
+                       <Link href="/" className="flex items-center space-x-2" onClick={() => setIsMobileMenuOpen(false)}>
+                          <Crown className="h-8 w-8 text-primary" />
+                          <span className="font-bold text-lg font-headline">Elegance Stay</span>
+                       </Link>
+                    </div>
+                    <nav className="flex flex-col gap-4 p-4">
+                      {navItems.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className={cn(
+                            "text-lg font-medium",
+                            pathname === item.href ? "text-primary" : "text-muted-foreground"
+                          )}
+                        >
+                          {item.title}
+                        </Link>
+                      ))}
+                    </nav>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
         </div>
       </div>
     </header>
