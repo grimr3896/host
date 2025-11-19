@@ -12,10 +12,7 @@ import { Menu, Crown } from "lucide-react";
 
 const navItems: NavItem[] = [
   { title: "Home", href: "/" },
-  { title: "Rooms", href: "/rooms" },
   { title: "Dining", href: "/dining" },
-  { title: "Prices", href: "/prices" },
-  { title: "Reservations", href: "/reservations" },
   { title: "Contact", href: "/contact" },
 ];
 
@@ -59,10 +56,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex flex-1 items-center justify-end space-x-4">
-          <Button asChild className="hidden md:flex">
-            <Link href="/reservations">Reserve Now</Link>
-          </Button>
-
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon">
@@ -93,11 +86,6 @@ export function SiteHeader() {
                     </Link>
                   ))}
                 </nav>
-                 <div className="mt-auto p-4">
-                    <Button asChild className="w-full" size="lg">
-                        <Link href="/reservations" onClick={() => setIsMobileMenuOpen(false)}>Reserve Now</Link>
-                    </Button>
-                 </div>
               </div>
             </SheetContent>
           </Sheet>

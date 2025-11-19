@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/toaster';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
-import { FloatingReservationButton } from '@/components/floating-reservation-button';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -28,7 +27,6 @@ export default function RootLayout({
         <main className="flex-grow">{children}</main>
         <SiteFooter />
         <Toaster />
-        <FloatingReservationButton />
       </body>
     </html>
   );

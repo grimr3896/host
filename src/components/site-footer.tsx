@@ -18,9 +18,7 @@ export function SiteFooter() {
           <div>
             <h4 className="font-semibold mb-4 font-headline">Quick Links</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/rooms" className="text-muted-foreground hover:text-primary">Rooms</Link></li>
               <li><Link href="/dining" className="text-muted-foreground hover:text-primary">Dining</Link></li>
-              <li><Link href="/reservations" className="text-muted-foreground hover:text-primary">Reservations</Link></li>
               <li><Link href="/contact" className="text-muted-foreground hover:text-primary">Contact</Link></li>
             </ul>
           </div>

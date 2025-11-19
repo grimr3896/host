@@ -47,11 +47,8 @@ export function Hero() {
             Discover a world where elegance meets comfort. Unforgettable moments await.
           </p>
           <div className="mt-8 flex justify-center gap-4">
-            <Button asChild size="lg">
-              <Link href="/reservations">Book Your Stay</Link>
-            </Button>
             <Button asChild size="lg" variant="secondary">
-              <Link href="/rooms">Explore Rooms</Link>
+              <Link href="/dining">Explore Dining</Link>
             </Button>
           </div>
         </div>
