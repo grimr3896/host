@@ -1,0 +1,81 @@
+/**
+ * @file Firestore Security Rules for Hotel Dining Website
+ * @description This ruleset enforces basic authentication for creating food reviews and experience comments.
+ * All read operations are public.
+ *
+ * Data Structure:
+ * - /menuItems/{menuItemId}: Stores menu item details.
+ * - /menuItems/{menuItemId}/foodReviews/{foodReviewId}: Stores food reviews for each menu item.
+ * - /experienceComments/{experienceCommentId}: Stores general dining experience comments.
+ *
+ * Key Security Decisions:
+ * - Public Read: All `get` and `list` operations are allowed for all users, including unauthenticated users.
+ * - Authenticated Write: Only authenticated users can create, update, or delete reviews and comments.
+ * - No Authorization Fields: Since all data is publicly readable, no specific authorization fields (e.g., ownerId, authorId) are used within the documents.
+ *
+ * Denormalization for Authorization:
+ * - Not Required: No denormalization is needed because the security model relies solely on authentication and not on document-level ownership.
+ *
+ * Structural Segregation:
+ * - Single Collection per Entity: Uses separate collections for food reviews and experience comments, simplifying the security posture.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Allows public read access to menu items and restricts write access to authenticated users.
+     * @path /menuItems/{menuItemId}
+     * @allow (get, list): Allows any user (or no user) to read menu items.
+     * @allow (create): Allows an authenticated user to create a menu item.
+     * @deny (create): Denies unauthenticated users from creating menu items.
+     * @allow (update, delete): Allows authenticated users to update or delete a menu item.
+     * @deny (update, delete): Denies unauthenticated users from updating or deleting a menu item.
+     * @principle Authenticated users can write, everyone can read.
+     */
+    match /menuItems/{menuItemId} {
+      allow get, list: if true;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn();
+    }
+
+    /**
+     * @description Allows public read access to food reviews and restricts write access to authenticated users.
+     * @path /menuItems/{menuItemId}/foodReviews/{foodReviewId}
+     * @allow (get, list): Allows any user (or no user) to read food reviews.
+     * @allow (create): Allows an authenticated user to create a food review.
+     * @deny (create): Denies unauthenticated users from creating food reviews.
+     * @allow (update, delete): Allows authenticated users to update or delete a food review.
+     * @deny (update, delete): Denies unauthenticated users from updating or deleting a food review.
+     * @principle Authenticated users can write, everyone can read.
+     */
+    match /menuItems/{menuItemId}/foodReviews/{foodReviewId} {
+      allow get, list: if true;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn();
+    }
+
+    /**
+     * @description Allows public read access to experience comments and restricts write access to authenticated users.
+     * @path /experienceComments/{experienceCommentId}
+     * @allow (get, list): Allows any user (or no user) to read experience comments.
+     * @allow (create): Allows an authenticated user to create an experience comment.
+     * @deny (create): Denies unauthenticated users from creating experience comments.
+     * @allow (update, delete): Allows authenticated users to update or delete an experience comment.
+     * @deny (update, delete): Denies unauthenticated users from updating or deleting an experience comment.
+     * @principle Authenticated users can write, everyone can read.
+     */
+    match /experienceComments/{experienceCommentId} {
+      allow get, list: if true;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn();
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+  }
+}

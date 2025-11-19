@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "FoodReview": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FoodReview",
+      "type": "object",
+      "description": "Represents a review for a specific food item on the menu.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the food review."
+        },
+        "menuItemId": {
+          "type": "string",
+          "description": "Reference to the Menu Item being reviewed. (Relationship: MenuItem 1:N FoodReview)"
+        },
+        "reviewerName": {
+          "type": "string",
+          "description": "Name of the person who wrote the review."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Star rating given to the food item (1-5).",
+          "format": "integer",
+          "items": {
+            "type": "number"
+          }
+        },
+        "reviewText": {
+          "type": "string",
+          "description": "Detailed review text provided by the customer."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "URL of the optional photo uploaded with the review.",
+          "format": "uri"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date when the review was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "menuItemId",
+        "reviewerName",
+        "rating",
+        "reviewText",
+        "date"
+      ]
+    },
+    "ExperienceComment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ExperienceComment",
+      "type": "object",
+      "description": "Represents a general comment about the overall dining experience.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the experience comment."
+        },
+        "commenterName": {
+          "type": "string",
+          "description": "Name of the person who submitted the comment."
+        },
+        "commentText": {
+          "type": "string",
+          "description": "Text of the comment provided by the customer."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date when the comment was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "commenterName",
+        "commentText",
+        "date"
+      ]
+    },
+    "MenuItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MenuItem",
+      "type": "object",
+      "description": "Represents an item on the dining menu.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the menu item."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the menu item."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short description of the menu item."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the menu item.",
+          "format": "number"
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the menu item (e.g., Breakfast, Lunch, Dinner, Drinks, Desserts)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "URL of the photo for the menu item.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "category",
+        "photoUrl"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/menuItems/{menuItemId}/foodReviews/{foodReviewId}",
+        "definition": {
+          "entityName": "FoodReview",
+          "schema": {
+            "$ref": "#/backend/entities/FoodReview"
+          },
+          "description": "Stores food reviews for specific menu items.  Reviews are nested under menu items for easy access and querying.",
+          "params": [
+            {
+              "name": "menuItemId",
+              "description": "ID of the menu item being reviewed."
+            },
+            {
+              "name": "foodReviewId",
+              "description": "ID of the food review."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/experienceComments/{experienceCommentId}",
+        "definition": {
+          "entityName": "ExperienceComment",
+          "schema": {
+            "$ref": "#/backend/entities/ExperienceComment"
+          },
+          "description": "Stores general experience comments about the hotel dining experience.",
+          "params": [
+            {
+              "name": "experienceCommentId",
+              "description": "ID of the experience comment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/menuItems/{menuItemId}",
+        "definition": {
+          "entityName": "MenuItem",
+          "schema": {
+            "$ref": "#/backend/entities/MenuItem"
+          },
+          "description": "Stores the details of each menu item. This enables easy referencing of menu items from FoodReviews.",
+          "params": [
+            {
+              "name": "menuItemId",
+              "description": "The unique identifier of the menu item."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore data structure is designed to support food reviews and experience comments for the hotel dining website. It emphasizes authorization independence and efficient querying.  The structure includes separate collections for `foodReviews` and `experienceComments` to maintain a homogeneous security posture. The `foodReviews` are stored in a subcollection of `menuItems` to allow for simple QAPs for listing all reviews of a given menu item.  Since all data is publicly readable and writable by authenticated users, no specific authorization fields or membership maps are required. Rules will simply validate the data and ensure that the user is authenticated before creating any new documents. The structure is designed to scale and perform well, even with a large number of reviews and comments. No denormalization is required as all data is public."
+  }
+}
