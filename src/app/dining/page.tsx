@@ -9,8 +9,8 @@ import { menuItems as staticMenuItems, diningReviews } from "@/lib/data";
 import type { MenuItem, Testimonial, FoodReview } from "@/lib/types";
 import { Star, MessageSquarePlus } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { useCollection, useFirestore } from "@/firebase";
-import { collection, query, where } from 'firebase/firestore';
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection, query, where, collectionGroup } from 'firebase/firestore';
 
 
 function renderStars(rating: number) {
@@ -106,15 +106,8 @@ function MenuCategory({ items, reviews }: { items: MenuItem[], reviews: FoodRevi
 
 export default function DiningPage() {
   const firestore = useFirestore();
-  const reviewsRef = useMemo(() => collection(firestore, 'menuItems'), [firestore]);
   
-  // This is not ideal, fetching all reviews for all menu items.
-  // For a real app, you would paginate or fetch reviews per category.
-  // But for this demo, we can fetch all foodReviews subcollections.
-  // This is a limitation, as Firestore queries for subcollections require knowing the parent doc ID.
-  // A better structure might be a root-level 'reviews' collection.
-  // Given the current structure, we'll fetch reviews for a few items as a demonstration.
-  const allReviewsQuery = useMemo(() => query(collection(firestore, 'menuItems/d1/foodReviews')), [firestore]);
+  const allReviewsQuery = useMemoFirebase(() => query(collectionGroup(firestore, 'foodReviews')), [firestore]);
   const { data: allReviews, isLoading } = useCollection<FoodReview>(allReviewsQuery);
   
   const categories = ["Breakfast", "Lunch", "Dinner", "Desserts", "Drinks"];

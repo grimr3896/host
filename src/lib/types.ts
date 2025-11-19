@@ -1,3 +1,5 @@
+import { Timestamp } from "firebase/firestore";
+
 export type NavItem = {
   title: string;
   href: string;
@@ -23,19 +25,19 @@ export type Testimonial = {
 
 // Firestore document for a food review
 export type FoodReview = {
-  id?: string; // Optional because it's added after Firestore creation
+  id: string; 
   menuItemId: string;
   reviewerName: string;
   rating: number;
   reviewText: string;
   photoUrl?: string;
-  createdAt: any; // Firestore ServerTimestamp
+  createdAt: Timestamp;
 };
 
 // Firestore document for an experience comment
 export type ExperienceComment = {
-  id?: string; // Optional because it's added after Firestore creation
+  id: string; 
   commenterName: string;
   commentText: string;
-  createdAt: any; // Firestore ServerTimestamp
+  createdAt: Timestamp;
 };

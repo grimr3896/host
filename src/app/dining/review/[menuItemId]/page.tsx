@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useForm, Controller } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useFirestore, useUser, addDocumentNonBlocking, useCollection } from '@/firebase';
+import { useFirestore, useUser, addDocumentNonBlocking, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, serverTimestamp, query, where, orderBy } from 'firebase/firestore';
 import { getStorage, ref, uploadString, getDownloadURL } from 'firebase/storage';
 import { menuItems } from '@/lib/data';
@@ -102,8 +102,8 @@ export default function ReviewPage() {
   const { user } = useUser();
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
 
-  const reviewsRef = useMemo(() => collection(firestore, `menuItems/${menuItemId}/foodReviews`), [firestore, menuItemId]);
-  const reviewsQuery = useMemo(() => query(reviewsRef, orderBy('createdAt', 'desc')), [reviewsRef]);
+  const reviewsRef = useMemoFirebase(() => collection(firestore, `menuItems/${menuItemId}/foodReviews`), [firestore, menuItemId]);
+  const reviewsQuery = useMemoFirebase(() => query(reviewsRef, orderBy('createdAt', 'desc')), [reviewsRef]);
   const { data: reviews, isLoading: isLoadingReviews } = useCollection<FoodReview>(reviewsQuery);
 
   const form = useForm<z.infer<typeof reviewSchema>>({
@@ -146,7 +146,7 @@ export default function ReviewPage() {
         }
     }
 
-    const newReview: Omit<FoodReview, 'id'> = {
+    const newReview: Omit<FoodReview, 'id' | 'createdAt'> & { createdAt: any } = {
       menuItemId: menuItemId,
       reviewerName: values.reviewerName,
       rating: values.rating,
@@ -262,7 +262,7 @@ export default function ReviewPage() {
             {reviews && reviews.length > 0 ? (
                 reviews.map(review => <ReviewCard key={review.id} review={review} />)
             ) : (
-                <p className="text-muted-foreground">No reviews yet for this item. Be the first to leave one!</p>
+                !isLoadingReviews && <p className="text-muted-foreground">No reviews yet for this item. Be the first to leave one!</p>
             )}
           </div>
         </div>

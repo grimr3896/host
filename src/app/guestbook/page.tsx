@@ -1,6 +1,6 @@
 'use client';
 
-import { useCollection, useFirestore, useUser, addDocumentNonBlocking } from '@/firebase';
+import { useCollection, useFirestore, useUser, addDocumentNonBlocking, useMemoFirebase } from '@/firebase';
 import { collection, serverTimestamp, query, orderBy } from 'firebase/firestore';
 import type { ExperienceComment } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -47,8 +47,8 @@ export default function GuestbookPage() {
     const { user } = useUser();
     const { toast } = useToast();
 
-    const commentsRef = useMemo(() => collection(firestore, 'experienceComments'), [firestore]);
-    const commentsQuery = useMemo(() => query(commentsRef, orderBy('createdAt', 'desc')), [commentsRef]);
+    const commentsRef = useMemoFirebase(() => collection(firestore, 'experienceComments'), [firestore]);
+    const commentsQuery = useMemoFirebase(() => query(commentsRef, orderBy('createdAt', 'desc')), [commentsRef]);
     
     const { data: comments, isLoading } = useCollection<ExperienceComment>(commentsQuery);
 
@@ -67,7 +67,7 @@ export default function GuestbookPage() {
             return;
         }
 
-        const newComment: Omit<ExperienceComment, 'id'> = {
+        const newComment: Omit<ExperienceComment, 'id' | 'createdAt'> & { createdAt: any } = {
             ...values,
             createdAt: serverTimestamp(),
         };
@@ -144,7 +144,7 @@ export default function GuestbookPage() {
                         {comments && comments.length > 0 ? (
                             comments.map(comment => <CommentCard key={comment.id} comment={comment} />)
                         ) : (
-                            <p>No comments yet. Be the first to leave one!</p>
+                           !isLoading && <p>No comments yet. Be the first to leave one!</p>
                         )}
                     </div>
                 </div>
